@@ -1,155 +1,334 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="cover-locked">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Wedding of Babun & Septiana</title>
+    <title>The Wedding of Septian & Uun</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Amiri&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Animate on Scroll -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- ===== COVER / HALAMAN DEPAN ===== -->
     <div id="cover">
         <div class="cover-content">
             <p class="top-tag">The Wedding of</p>
-            <h1 class="title-font">Babun & Septiana</h1>
-            <p class="date-tag">11 . 11 . 2026</p>
-            
+            <h1 class="title-font cover-names">Septian <span class="amp">&</span> Uun</h1>
+            <p class="date-tag">27 · 06 · 2028</p>
+            <div class="cover-divider"><span>✦</span></div>
+
             <div class="guest-box">
-                <p>Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                <p class="kepada-text">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
                 <h2 id="guest-name" class="guest-name-display">Tamu Undangan</h2>
-                
                 <div id="input-name-wrapper">
                     <input type="text" id="guest-input" placeholder="Masukkan Nama Anda">
                     <button onclick="simpanNama()" class="btn-input">OK</button>
                 </div>
             </div>
-            
+
             <button id="btn-open" class="btn-open" onclick="openInvitation()" style="display: none;">
                 <i class="fas fa-envelope-open-text"></i> Buka Undangan
             </button>
         </div>
     </div>
 
+    <!-- ===== MAIN CONTENT ===== -->
     <main id="main-content">
-        
-        <section class="section container">
-            <p class="arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
-            <p class="greeting">Assalamualaikum Warahmatullahi Wabarakatuh</p>
-            <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+
+        <!-- SLIDE 1: PEMBUKA / UCAPAN SALAM -->
+        <section class="section container mobile-slide" data-aos="fade-up" data-aos-duration="800">
+            <div class="slide-inner">
+                <p class="arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+                <p class="greeting">Assalamualaikum Warahmatullahi Wabarakatuh</p>
+                <p class="opening-text">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam rangkaian acara pernikahan putra-putri kami:</p>
+                <div class="scroll-hint-mobile">
+                    <span>Geser ke atas</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
         </section>
 
-        <section class="section container">
+        <!-- SLIDE 2 & 3: MEMPELAI (1 slide pria, 1 slide wanita di HP) -->
+        <section class="section container couple-section">
+            <h2 class="title-font gold-text section-title" data-aos="fade-up" data-aos-duration="800">Mempelai</h2>
             <div class="couple-grid">
-                <div class="couple-card">
-                    <div class="img-frame">
-                        <img src="assets/img/pria.jpg" alt="Pria" onerror="this.src='https://placehold.co/200'">
+                <div class="couple-card mobile-slide" data-aos="fade-right" data-aos-duration="800" data-aos-delay="100">
+                    <div class="slide-inner">
+                        <span class="couple-role-mobile">Mempelai Pria</span>
+                        <div class="img-frame">
+                            <img src="assets/img/pria.jpg" alt="Pria" onerror="this.src='https://placehold.co/200x200/C5A059/white?text=Septian'">
+                        </div>
+                        <h3 class="title-font couple-name">Muhammad Babun Waseptian, S.Kom</h3>
+                        <p class="couple-desc">Putra Pertama dari<br><strong>Bpk. Masnuri & Ibu Siti Fatimah</strong></p>
+                        <div class="couple-social">
+                            <a href="https://instagram.com/Waseptian_11" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </div>
                     </div>
-                    <h3 class="title-font">Muhammad Babun Waseptian, S.Kom</h3>
-                    <p>Putra Pertama dari<br>Bpk. Masnuri & Ibu Siti Fatimah</p>
                 </div>
-                
-                <div class="dan-symbol">&</div>
 
-                <div class="couple-card">
-                    <div class="img-frame">
-                        <img src="assets/img/wanita.jpg" alt="Wanita" onerror="this.src='https://placehold.co/200'">
+                <div class="dan-symbol" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="200">&</div>
+
+                <div class="couple-card mobile-slide" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
+                    <div class="slide-inner">
+                        <span class="couple-role-mobile">Mempelai Wanita</span>
+                        <div class="img-frame">
+                            <img src="assets/img/wanita.jpg" alt="Wanita" onerror="this.src='https://placehold.co/200x200/C5A059/white?text=Uun'">
+                        </div>
+                        <h3 class="title-font couple-name">Roudatun Nimah, S.Pd</h3>
+                        <p class="couple-desc">Putri Ketiga dari<br><strong>Bpk. Miar & Ibu Hosmiatin</strong></p>
+                        <div class="couple-social">
+                            <a href="https://instagram.com/its.rdtunn"><i class="fab fa-instagram"></i></a>
+                        </div>
                     </div>
-                    <h3 class="title-font">Septiana Kamelia, S.Pd</h3>
-                    <p>Putri Kedua dari<br>Bpk. Romeo & Ibu Juliet</p>
                 </div>
             </div>
         </section>
 
-        <section class="section container">
-            <div class="verse-box">
-                <p class="arabic-verse" dir="rtl">
-                    وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
-                </p>
-                <p class="translation">"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri..."</p>
-                <p class="surah-name">(QS. Ar-Rum: 21)</p>
+        <!-- SLIDE 4: AYAT -->
+        <section class="section container mobile-slide" data-aos="fade-up" data-aos-duration="800">
+            <div class="slide-inner">
+                <div class="verse-box">
+                    <p class="arabic-verse" dir="rtl">
+                        وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+                    </p>
+                    <p class="translation">"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."</p>
+                    <p class="surah-name">— QS. Ar-Rum: 21 —</p>
+                </div>
             </div>
         </section>
 
-        <section class="section container">
-            <h2 class="title-font gold-text">Save The Date</h2>
-            <p>Insya Allah acara akan dilaksanakan pada:</p>
-            <div class="save-date-box">
-                <div class="date-header">NOVEMBER</div>
-                <div class="date-number">11</div>
-                <div class="date-year">2026</div>
-                <hr class="divider-short">
-                <div class="date-day">RABU</div>
-                <div class="date-time">Pukul 08.00 WIB - Selesai</div>
-            </div>
+        <!-- SLIDE 5: AKAD & RESEPSI -->
+        <section class="section container mobile-slide" data-aos="fade-up" data-aos-duration="800">
+            <div class="slide-inner">
+                <h2 class="title-font gold-text section-title">Detail Acara</h2>
 
-            <div id="countdown">
-                <div class="box"><span id="days">00</span><small>Hari</small></div>
-                <div class="box"><span id="hours">00</span><small>Jam</small></div>
-                <div class="box"><span id="minutes">00</span><small>Menit</small></div>
-                <div class="box"><span id="seconds">00</span><small>Detik</small></div>
-            </div>
-
-            <div class="location-box">
-                <h3>Lokasi Acara:</h3>
-                <p><strong>Kediaman Mempelai Pria</strong><br>
-                Dusun Penjalinan, Desa Sumbercanting<br>Kec. Wringin, Bondowoso</p>
-                
-                <a href="https://www.google.com/maps/dir/?api=1&destination=Dusun+Penjalinan,+Sumbercanting,+Wringin,+Bondowoso" 
-                   target="_blank" class="btn-gold" onclick="stopMusic()">
-                   <i class="fas fa-route"></i> Petunjuk Arah (Google Maps)
-                </a>
+                <div class="event-grid">
+                    <div class="event-card" data-aos="fade-right" data-aos-duration="700" data-aos-delay="100">
+                        <div class="event-icon"><i class="fas fa-ring"></i></div>
+                        <h3>Akad Nikah</h3>
+                        <p class="event-day">Selasa, 27 Juni 2028</p>
+                        <p class="event-time"><i class="far fa-clock"></i> 08.00 WIB - Selesai</p>
+                        <p class="event-place"><i class="fas fa-map-marker-alt"></i> Kediaman Mempelai Pria</p>
+                    </div>
+                    <div class="event-card" data-aos="fade-left" data-aos-duration="700" data-aos-delay="200">
+                        <div class="event-icon"><i class="fas fa-glass-cheers"></i></div>
+                        <h3>Resepsi</h3>
+                        <p class="event-day">Selasa, 27 Juni 2028</p>
+                        <p class="event-time"><i class="far fa-clock"></i> 10.00 WIB - Selesai</p>
+                        <p class="event-place"><i class="fas fa-map-marker-alt"></i> Kediaman Mempelai Pria</p>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="section container">
-            <h2 class="title-font gold-text">Our Gallery</h2>
+        <!-- SLIDE 6: SAVE THE DATE + COUNTDOWN -->
+        <section class="section container mobile-slide" data-aos="zoom-in" data-aos-duration="800">
+            <div class="slide-inner">
+                <h2 class="title-font gold-text section-title">Save The Date</h2>
+                <p>Insya Allah acara akan dilaksanakan pada:</p>
+                <div class="save-date-box">
+                    <div class="date-header">JUNI</div>
+                    <div class="date-number">27</div>
+                    <div class="date-year">2028</div>
+                    <hr class="divider-short">
+                    <div class="date-day">SELASA</div>
+                    <div class="date-time">Pukul 08.00 WIB - Selesai</div>
+                </div>
+
+                <div id="countdown">
+                    <div class="box"><span id="days">00</span><small>Hari</small></div>
+                    <div class="box"><span id="hours">00</span><small>Jam</small></div>
+                    <div class="box"><span id="minutes">00</span><small>Menit</small></div>
+                    <div class="box"><span id="seconds">00</span><small>Detik</small></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: LOKASI & PETA GOOGLE MAPS -->
+        <section class="section container mobile-slide" data-aos="fade-up" data-aos-duration="800">
+            <div class="slide-inner">
+                <h2 class="title-font gold-text section-title">Lokasi Acara</h2>
+                <div class="location-box">
+                    <p><strong>Kediaman Mempelai Pria</strong><br>
+                    Dusun Penjalinan, Desa Sumbercanting, Kec. Wringin, Bondowoso</p>
+
+                    <div class="map-embed-wrap">
+                        <iframe
+                            title="Peta Lokasi Acara"
+                            src="https://maps.google.com/maps?q=Dusun+Penjalinan,+Desa+Sumbercanting,+Kec.+Wringin,+Bondowoso&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Dusun+Penjalinan,+Sumbercanting,+Wringin,+Bondowoso"
+                       target="_blank" class="btn-gold" onclick="stopMusic()">
+                       <i class="fas fa-route"></i> Buka Petunjuk Arah (Google Maps)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8-12: GALERI (10 FOTO, 2 FOTO PER LAYAR DI HP) -->
+        <section class="section container gallery-section">
+            <h2 class="title-font gold-text section-title" data-aos="fade-up" data-aos-duration="800">Our Gallery</h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-duration="800">Momen-momen indah menuju hari bahagia</p>
+
             <div class="gallery-grid">
-                <img src="assets/img/galeri1.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/300'">
-                <img src="assets/img/galeri2.jpg" alt="Foto 2" onerror="this.src='https://placehold.co/300'">
-                <img src="assets/img/galeri3.jpg" alt="Foto 3" onerror="this.src='https://placehold.co/300'">
-                <img src="assets/img/galeri4.jpg" alt="Foto 4" onerror="this.src='https://placehold.co/300'">
+                <!-- Pair 1 (Foto 1 & 2) -->
+                <div class="gallery-pair mobile-slide">
+                    <div class="gallery-pair-header">
+                        <h2 class="title-font gold-text section-title">Our Gallery</h2>
+                        <span class="gallery-page-badge">1 / 5</span>
+                    </div>
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="0">
+                        <img src="assets/img/galeri1.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/400x400/f5ede0/C5A059?text=Photo+1'">
+                    </div>
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                        <img src="assets/img/galeri2.jpg" alt="Foto 2" onerror="this.src='https://placehold.co/400x400/f5ede0/C5A059?text=Photo+2'">
+                    </div>
+                </div>
+
+                <!-- Pair 2 (Foto 3 & 4) -->
+                <div class="gallery-pair mobile-slide">
+                    <div class="gallery-pair-header">
+                        <h2 class="title-font gold-text section-title">Our Gallery</h2>
+                        <span class="gallery-page-badge">2 / 5</span>
+                    </div>
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="0">
+                        <img src="assets/img/galeri3.jpg" alt="Foto 3" onerror="this.src='https://placehold.co/400x400/f5ede0/C5A059?text=Photo+3'">
+                    </div>
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                        <img src="assets/img/galeri4.jpg" alt="Foto 4" onerror="this.src='https://placehold.co/400x400/f5ede0/C5A059?text=Photo+4'">
+                    </div>
+                </div>
+
+                <!-- Pair 3 (Foto 5 & 6) -->
+                <div class="gallery-pair mobile-slide">
+                    <div class="gallery-pair-header">
+                        <h2 class="title-font gold-text section-title">Our Gallery</h2>
+                        <span class="gallery-page-badge">3 / 5</span>
+                    </div>
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="0">
+                        <img src="assets/img/galeri5.jpg" alt="Foto 5" onerror="this.src='https://placehold.co/400x400/f5ede0/C5A059?text=Photo+5'">
+                    </div>
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                        <img src="assets/img/galeri6.jpg" alt="Foto 6" onerror="this.src='https://placehold.co/400x400/f5ede0/C5A059?text=Photo+6'">
+                    </div>
+                </div>
+
+                <!-- Pair 4 (Foto 7 & 8) -->
+                <div class="gallery-pair mobile-slide">
+                    <div class="gallery-pair-header">
+                        <h2 class="title-font gold-text section-title">Our Gallery</h2>
+                        <span class="gallery-page-badge">4 / 5</span>
+                    </div>
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="0">
+                        <img src="assets/img/galeri7.jpg" alt="Foto 7" onerror="this.src='https://placehold.co/400x400/f5ede0/C5A059?text=Photo+7'">
+                    </div>
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                        <img src="assets/img/galeri8.jpg" alt="Foto 8" onerror="this.src='https://placehold.co/400x400/f5ede0/C5A059?text=Photo+8'">
+                    </div>
+                </div>
+
+                <!-- Pair 5 (Foto 9 & 10) -->
+                <div class="gallery-pair mobile-slide">
+                    <div class="gallery-pair-header">
+                        <h2 class="title-font gold-text section-title">Our Gallery</h2>
+                        <span class="gallery-page-badge">5 / 5</span>
+                    </div>
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="0">
+                        <img src="assets/img/galeri9.jpg" alt="Foto 9" onerror="this.src='https://placehold.co/400x400/f5ede0/C5A059?text=Photo+9'">
+                    </div>
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                        <img src="assets/img/galeri10.jpg" alt="Foto 10" onerror="this.src='https://placehold.co/400x400/f5ede0/C5A059?text=Photo+10'">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lightbox overlay -->
+            <div id="lightbox" onclick="closeLightbox()">
+                <span class="lb-close">&times;</span>
+                <img id="lb-img" src="" alt="">
             </div>
         </section>
 
-        <section class="section container">
-            <h2 class="title-font gold-text">Wedding Gift</h2>
-            <div class="gift-card">
-                <div class="bank-logo" style="color: #006664;">BNI</div>
-                <p class="rek-num">1418527232</p>
-                <p>a.n Muhammad Babun Waseptian</p>
-                <button onclick="copyRek()" class="btn-outline">Salin No. Rek</button>
+        <!-- SLIDE 13: UCAPAN & DOA -->
+        <section class="section container mobile-slide" data-aos="fade-up" data-aos-duration="800">
+            <div class="slide-inner">
+                <h2 class="title-font gold-text section-title">Ucapan & Doa</h2>
+                <p class="section-sub">Sampaikan ucapan terbaik untuk mempelai</p>
+                <div id="ucapan-list" class="ucapan-list">
+                    <!-- Ucapan akan muncul di sini -->
+                </div>
             </div>
         </section>
 
-        <section class="section container">
-            <h2 class="title-font gold-text">Konfirmasi Kehadiran</h2>
-            <form id="rsvpForm" onsubmit="kirimWA(event)" class="rsvp-form-box">
-                <input type="text" id="formNama" placeholder="Nama Anda" class="form-input" required>
-                <select id="formKehadiran" class="form-input">
-                    <option value="Hadir">Saya akan Hadir</option>
-                    <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
-                </select>
-                <textarea id="formPesan" placeholder="Ucapan & Doa..." class="form-input" rows="3"></textarea>
-                <button type="submit" class="btn-gold"><i class="fab fa-whatsapp"></i> Konfirmasi via WhatsApp</button>
-            </form>
+        <!-- SLIDE 14: WEDDING GIFT -->
+        <section class="section container mobile-slide" data-aos="fade-up" data-aos-duration="800">
+            <div class="slide-inner">
+                <h2 class="title-font gold-text section-title">Wedding Gift</h2>
+                <p class="section-sub">Bagi yang ingin memberikan hadiah pernikahan, dapat melalui rekening berikut:</p>
+                <div class="gift-card" data-aos="zoom-in" data-aos-duration="600">
+                    <div class="bank-logo" style="color: #006664;">BNI</div>
+                    <p class="rek-num">1418527232</p>
+                    <p>a.n <strong>Muhammad Babun Waseptian</strong></p>
+                    <button onclick="copyRek()" class="btn-outline"><i class="far fa-copy"></i> Salin No. Rek</button>
+                </div>
+            </div>
         </section>
 
-        <footer class="footer">
-            <p>Created with Love by Babun</p>
+        <!-- SLIDE 15: KONFIRMASI KEHADIRAN -->
+        <section class="section container mobile-slide" data-aos="fade-up" data-aos-duration="800">
+            <div class="slide-inner">
+                <h2 class="title-font gold-text section-title">Konfirmasi Kehadiran</h2>
+                <p class="section-sub">Kehadiran Anda adalah kehormatan bagi kami</p>
+                <form id="rsvpForm" onsubmit="kirimRSVP(event)" class="rsvp-form-box">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Nama</label>
+                        <input type="text" id="formNama" placeholder="Nama Anda" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-check-circle"></i> Konfirmasi</label>
+                        <select id="formKehadiran" class="form-input">
+                            <option value="Hadir">✅ Saya akan Hadir</option>
+                            <option value="Tidak Hadir">❌ Maaf, Tidak Bisa Hadir</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-comment-dots"></i> Ucapan & Doa</label>
+                        <textarea id="formPesan" placeholder="Ucapan & Doa untuk mempelai..." class="form-input" rows="3"></textarea>
+                    </div>
+                    <div class="btn-row">
+                        <button type="submit" class="btn-gold"><i class="fab fa-whatsapp"></i> Konfirmasi via WhatsApp</button>
+                        <button type="button" onclick="kirimUcapan()" class="btn-outline-full"><i class="fas fa-paper-plane"></i> Kirim Ucapan Saja</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer" data-aos="fade-up" data-aos-duration="600">
+            <div class="footer-names">Septian <span class="amp">&</span> Uun</div>
+            <p class="footer-date">27 · 06 · 2028</p>
+            <div class="footer-divider">✦</div>
             <div class="social-links">
-                <p><i class="fab fa-tiktok"></i> Bangxyan_</p>
-                <p><i class="fab fa-instagram"></i> Waseptian_11</p>
-                <p><i class="fab fa-whatsapp"></i> 082132742993</p>
+                <a href="https://tiktok.com/@Bangxyan_" target="_blank"><i class="fab fa-tiktok"></i> Bangxyan_</a>
+                <a href="https://instagram.com/Waseptian_11" target="_blank"><i class="fab fa-instagram"></i> Waseptian_11</a>
+                <a href="https://wa.me/6282132742993" target="_blank"><i class="fab fa-whatsapp"></i> 082132742993</a>
             </div>
-            <br>
-            <p>© Babun & Septiana | 2026</p>
+            <p class="footer-credit">Made with <span style="color:#e74c3c">❤</span> by Septian</p>
+            <p class="footer-copy">© Septian & Uun | 2028</p>
         </footer>
     </main>
 
+    <!-- MUSIK BUTTON -->
     <div id="music-btn" onclick="toggleMusic()">
         <i class="fas fa-compact-disc fa-spin"></i>
     </div>
@@ -157,6 +336,8 @@
         <source src="assets/audio/lagu.mp3" type="audio/mp3">
     </audio>
 
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

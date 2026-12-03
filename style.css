@@ -1,13 +1,26 @@
-/* --- SETTING WARNA & FONT --- */
+/* =============================================
+   UNDANGAN PERNIKAHAN - Septian & Uun 2028
+   ============================================= */
+
+/* --- ROOT VARIABLES --- */
 :root {
-    --gold: #C5A059;       
+    --gold: #C5A059;
     --gold-dark: #9A7B3F;
-    --bg-color: #FDFBF7;   
+    --gold-light: #e8d5a3;
+    --bg-color: #FDFBF7;
     --text-color: #444;
+    --white: #fff;
+    --shadow: 0 8px 30px rgba(0,0,0,0.08);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+html.cover-locked,
+html.cover-locked body {
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+}
 
 body {
     font-family: 'Lato', sans-serif;
@@ -23,141 +36,863 @@ body {
 .title-font { font-family: 'Playfair Display', serif; font-style: italic; }
 .arabic { font-size: 1.8rem; margin-bottom: 20px; color: var(--gold-dark); }
 .gold-text { color: var(--gold-dark); }
+.amp { font-family: 'Great Vibes', cursive; color: var(--gold); }
 
-/* --- COVER --- */
+.couple-role-mobile,
+.gallery-pair-header,
+.scroll-hint-mobile {
+    display: none;
+}
+
+/* =============================================
+   COVER (LANGSUNG DI ATAS BG COVER, TANPA KOTAK)
+   ============================================= */
 #cover {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('assets/img/bg.jpg');
+    position: fixed; top: 0; left: 0; width: 100%;
+    height: 100vh; height: 100dvh;
+    background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0.75) 100%),
+                url('assets/img/cover.jpg');
     background-size: cover; background-position: center;
     z-index: 9999;
     display: flex; align-items: center; justify-content: center; text-align: center;
-    transition: transform 1s ease-in-out;
+    transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .cover-content {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 40px 30px;
-    border-radius: 15px;
-    border-top: 5px solid var(--gold);
-    border-bottom: 5px solid var(--gold);
-    max-width: 90%; width: 400px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: transparent;
+    padding: 24px 20px;
+    max-width: 92%; width: 420px;
+    position: relative;
+    animation: fadeInUp 1s ease both;
 }
 
-.guest-name-display { font-size: 1.8rem; color: var(--gold-dark); margin: 15px 0; font-weight: bold; min-height: 40px; }
-#input-name-wrapper { margin-top: 10px; }
-#guest-input { padding: 10px; border-radius: 5px; border: 1px solid #ccc; width: 70%; }
-.btn-input { background: #333; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-left: 5px; }
+.top-tag {
+    font-size: 0.9rem;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    margin-bottom: 10px;
+}
+
+.cover-names {
+    font-size: 2.8rem;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
+}
+
+.date-tag {
+    font-size: 1.05rem;
+    letter-spacing: 4px;
+    color: #f3d999;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.cover-divider {
+    color: #f3d999;
+    font-size: 1.2rem;
+    margin: 16px 0;
+    opacity: 0.9;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.kepada-text {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.88);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.guest-name-display {
+    font-size: 2rem;
+    color: #f6e1aa;
+    margin: 10px 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    min-height: 44px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+#input-name-wrapper {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+#guest-input {
+    padding: 10px 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.92);
+    flex: 1;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border 0.3s;
+}
+#guest-input:focus { border-color: var(--gold); }
+.btn-input {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn-input:hover { background: var(--gold-dark); }
 
 .btn-open {
-    margin-top: 20px; padding: 12px 35px; background: var(--gold); color: white;
-    border: none; border-radius: 50px; cursor: pointer; font-size: 1rem;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 100%;
-    transition: 0.3s; animation: fadeIn 1s;
+    margin-top: 22px;
+    padding: 14px 35px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50px; cursor: pointer; font-size: 1rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    width: 100%;
+    transition: 0.3s;
+    animation: pulse 2s infinite;
 }
-.btn-open:hover { transform: scale(1.05); background: var(--gold-dark); }
+.btn-open:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(197,160,89,0.5);
+    animation: none;
+}
 
-/* --- CONTAINER --- */
-.container { max-width: 800px; margin: 0 auto; padding: 50px 20px; text-align: center; }
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 20px rgba(197,160,89,0.4); }
+    50% { box-shadow: 0 6px 30px rgba(197,160,89,0.7); }
+}
+
+/* =============================================
+   MAIN CONTENT & SECTIONS
+   ============================================= */
+#main-content { padding-top: 20px; overflow-x: hidden; }
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    text-align: center;
+}
+
 .section {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(5px);
-    margin: 30px auto; padding: 40px 20px;
-    border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    border: 1px solid white;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    margin: 25px auto;
+    padding: 45px 30px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(197,160,89,0.15);
+    position: relative;
+    overflow: hidden;
 }
 
-/* --- MEMPELAI (Updated) --- */
-.couple-grid { 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    gap: 30px; 
-    flex-wrap: wrap; 
+.section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
-.couple-card { flex: 1; min-width: 250px; }
+
+.slide-inner { width: 100%; }
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    position: relative;
+    display: inline-block;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin: 8px auto 20px;
+}
+
+.section-sub { color: #888; font-size: 0.9rem; margin-bottom: 25px; }
+
+.ornament-top {
+    font-size: 2rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    display: block;
+}
+
+.greeting {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold-dark);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.opening-text {
+    line-height: 1.8;
+    color: #555;
+}
+
+/* =============================================
+   MEMPELAI
+   ============================================= */
+.couple-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.couple-card {
+    flex: 1;
+    min-width: 220px;
+    max-width: 280px;
+    padding: 25px 15px;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--gold-light);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+.couple-card:hover { transform: translateY(-5px); }
+
 .img-frame {
-    width: 180px; height: 180px; margin: 0 auto 15px;
-    border-radius: 50%; padding: 5px;
-    background: white; border: 1px solid var(--gold);
+    width: 160px; height: 160px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    padding: 5px;
+    background: white;
+    border: 3px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(197,160,89,0.3);
 }
 .img-frame img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.dan-symbol { font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--gold); }
 
-/* --- AYAT & SAVE THE DATE --- */
-.verse-box { padding: 10px; }
+.couple-name {
+    font-size: 1.1rem;
+    color: #2c2c2c;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+.couple-desc { font-size: 0.85rem; color: #666; line-height: 1.6; }
+.couple-social { margin-top: 12px; }
+.couple-social a {
+    color: var(--gold);
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.couple-social a:hover { color: var(--gold-dark); }
+
+.dan-symbol {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: var(--gold);
+    text-shadow: 0 2px 10px rgba(197,160,89,0.3);
+    flex-shrink: 0;
+}
+
+/* =============================================
+   AYAT
+   ============================================= */
+.verse-box { padding: 15px; }
+.verse-icon { font-size: 2rem; margin-bottom: 15px; }
 .arabic-verse {
-    font-family: 'Amiri', serif; font-size: 1.6rem; line-height: 2;
-    color: var(--gold-dark); margin-bottom: 15px; font-weight: bold;
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    line-height: 2.2;
+    color: var(--gold-dark);
+    margin-bottom: 20px;
+    font-weight: bold;
 }
-.translation { font-style: italic; font-size: 0.9rem; color: #555; margin-bottom: 10px; }
-.surah-name { font-weight: bold; color: var(--gold); }
+.translation {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.surah-name {
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
 
-.save-date-box {
-    border: 1px solid var(--gold); padding: 20px; margin: 20px auto; max-width: 300px;
-    background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+/* =============================================
+   EVENT CARDS
+   ============================================= */
+.event-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 25px;
 }
-.date-header { background: var(--gold); color: white; padding: 5px; font-weight: bold; letter-spacing: 2px; border-radius: 5px 5px 0 0; margin: -20px -20px 20px -20px; }
-.date-number { font-size: 4rem; font-weight: bold; line-height: 1; color: #333; }
-.date-year { font-size: 1.2rem; letter-spacing: 5px; color: #777; margin-bottom: 10px; }
+.event-card {
+    flex: 1;
+    min-width: 220px;
+    max-width: 300px;
+    background: white;
+    border: 1px solid var(--gold-light);
+    border-radius: 14px;
+    padding: 30px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    transition: transform 0.3s;
+}
+.event-card:hover { transform: translateY(-4px); }
+.event-icon {
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+.event-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #2c2c2c;
+    margin-bottom: 10px;
+}
+.event-day { font-weight: bold; color: var(--gold-dark); margin-bottom: 6px; }
+.event-time, .event-place {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 5px;
+}
+.event-time i, .event-place i { color: var(--gold); margin-right: 5px; }
+
+/* =============================================
+   SAVE THE DATE, COUNTDOWN & MAP
+   ============================================= */
+.save-date-box {
+    border: 1px solid var(--gold);
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 280px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(197,160,89,0.15);
+}
+.date-header {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white;
+    padding: 8px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    border-radius: 8px 8px 0 0;
+    margin: -25px -25px 20px -25px;
+}
+.date-number { font-size: 4.5rem; font-weight: bold; line-height: 1; color: #2c2c2c; }
+.date-year { font-size: 1.1rem; letter-spacing: 6px; color: #888; margin-bottom: 10px; }
 .divider-short { width: 50px; margin: 10px auto; border-top: 2px solid var(--gold); }
 .date-day { font-size: 1.5rem; font-weight: bold; color: var(--gold-dark); margin-top: 10px; }
-.date-time { font-size: 0.9rem; color: #555; }
+.date-time { font-size: 0.85rem; color: #666; margin-top: 5px; }
 
-/* COUNTDOWN */
-#countdown { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
-.box { background: white; padding: 5px 10px; border: 1px solid var(--gold); border-radius: 5px; min-width: 60px; }
-.box span { font-weight: bold; display: block; font-size: 1.2rem; }
-
-/* --- GALERI --- */
-.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 20px; }
-.gallery-grid img {
-    width: 100%; height: 200px; object-fit: cover; border-radius: 8px;
-    border: 1px solid #ddd; transition: transform 0.3s ease;
+#countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 10px;
 }
-.gallery-grid img:hover { transform: scale(1.05); z-index: 2; }
+.box {
+    background: white;
+    padding: 10px 15px;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    min-width: 68px;
+    box-shadow: 0 3px 10px rgba(197,160,89,0.15);
+    transition: transform 0.3s;
+}
+.box:hover { transform: scale(1.05); }
+.box span {
+    font-weight: bold;
+    display: block;
+    font-size: 1.5rem;
+    color: var(--gold-dark);
+}
+.box small { font-size: 0.75rem; color: #888; }
 
-/* --- GIFT & RSVP --- */
-.gift-card { background: white; padding: 25px; border: 1px dashed var(--gold); border-radius: 10px; display: inline-block; width: 100%; max-width: 350px; }
-.bank-logo { font-weight: bold; font-size: 1.5rem; margin-bottom: 10px; }
-.rek-num { font-size: 1.3rem; font-weight: bold; margin-bottom: 5px; }
-.btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 5px 15px; border-radius: 20px; cursor: pointer; }
-.rsvp-form-box { max-width: 400px; margin: 0 auto; }
-.form-input { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+.location-box {
+    padding: 20px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--gold-light);
+}
+.location-box p { line-height: 1.7; color: #555; margin-bottom: 14px; font-size: 0.95rem; }
+
+.map-embed-wrap {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gold-light);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    margin-bottom: 8px;
+}
+.map-embed-wrap iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    display: block;
+}
+
+/* =============================================
+   GALERI + LIGHTBOX
+   ============================================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+.gallery-pair {
+    display: contents;
+}
+.gallery-item {
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+    aspect-ratio: 1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+}
+.gallery-item:hover img { transform: scale(1.1); }
+
+#lightbox {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s;
+    cursor: pointer;
+}
+#lightbox.active { display: flex; }
+#lb-img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+}
+.lb-close {
+    position: absolute;
+    top: 20px; right: 30px;
+    font-size: 2.5rem;
+    color: white;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* =============================================
+   UCAPAN & DOA
+   ============================================= */
+.ucapan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-light) transparent;
+}
+.ucapan-item {
+    background: white;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 15px 18px;
+    text-align: left;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    animation: slideInLeft 0.4s ease;
+}
+.ucapan-item .ucapan-name {
+    font-weight: bold;
+    color: var(--gold-dark);
+    font-size: 0.95rem;
+}
+.ucapan-item .ucapan-kehadiran {
+    font-size: 0.75rem;
+    color: #888;
+    margin: 2px 0 6px;
+}
+.ucapan-item .ucapan-pesan { font-size: 0.9rem; color: #555; line-height: 1.6; }
+.ucapan-empty { color: #aaa; font-style: italic; padding: 20px; }
+
+/* =============================================
+   GIFT & RSVP
+   ============================================= */
+.gift-card {
+    background: white;
+    padding: 30px;
+    border: 1px dashed var(--gold);
+    border-radius: 14px;
+    display: inline-block;
+    width: 100%; max-width: 350px;
+    box-shadow: 0 4px 15px rgba(197,160,89,0.1);
+}
+.bank-logo { font-weight: bold; font-size: 1.8rem; margin-bottom: 10px; }
+.rek-num { font-size: 1.4rem; font-weight: bold; margin-bottom: 5px; letter-spacing: 2px; }
+
+.rsvp-form-box { max-width: 450px; margin: 20px auto 0; }
+.form-group { margin-bottom: 15px; text-align: left; }
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--gold-dark);
+    margin-bottom: 6px;
+}
+.form-group label i { margin-right: 5px; }
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: 'Lato', sans-serif;
+    transition: border 0.3s;
+    background: #fafafa;
+}
+.form-input:focus { outline: none; border-color: var(--gold); background: white; }
+textarea.form-input { resize: vertical; }
+
+.btn-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 5px;
+}
 
 /* BUTTONS */
-.btn-gold { display: inline-block; background: var(--gold); color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; margin-top: 15px; transition: 0.3s; width: 100%; }
-.btn-gold:hover { background: var(--gold-dark); }
-
-/* FOOTER & MUSIC */
-.footer { padding: 40px 20px; text-align: center; background: #222; color: #fff; margin-top: 50px; font-size: 0.9rem; }
-.footer i { margin-right: 5px; color: var(--gold); }
-.social-links { margin: 15px 0; line-height: 1.8; }
-
-#music-btn {
-    position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px;
-    background: white; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-    display: flex; justify-content: center; align-items: center; cursor: pointer;
-    z-index: 1000; border: 2px solid var(--gold); color: var(--gold);
+.btn-gold {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white;
+    padding: 13px 25px;
+    border: none; border-radius: 8px; cursor: pointer;
+    text-decoration: none; transition: 0.3s;
+    width: 100%; font-size: 1rem;
+    font-family: 'Lato', sans-serif;
+    box-shadow: 0 4px 15px rgba(197,160,89,0.3);
+}
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(197,160,89,0.4);
 }
 
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    margin-top: 5px;
+}
+.btn-outline:hover { background: var(--gold); color: white; }
 
-/* --- KHUSUS TAMPILAN HP (MOBILE) --- */
+.btn-outline-full {
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    width: 100%;
+    font-family: 'Lato', sans-serif;
+    transition: 0.3s;
+}
+.btn-outline-full:hover { background: var(--gold); color: white; }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+    padding: 50px 20px 30px;
+    text-align: center;
+    background: linear-gradient(180deg, #1a1209 0%, #0d0a05 100%);
+    color: rgba(255,255,255,0.8);
+    margin-top: 30px;
+    font-size: 0.9rem;
+}
+.footer-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+.footer-date {
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 15px;
+}
+.footer-divider { color: var(--gold); font-size: 1.3rem; margin: 15px 0; }
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 15px 0 25px;
+}
+.social-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+.social-links a:hover { color: var(--gold); }
+.social-links i { margin-right: 5px; color: var(--gold); }
+.footer-credit { color: rgba(255,255,255,0.4); font-size: 0.85rem; margin-bottom: 5px; }
+.footer-copy { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+
+/* =============================================
+   MUSIK BUTTON
+   ============================================= */
+#music-btn {
+    position: fixed; bottom: 25px; right: 20px;
+    width: 52px; height: 52px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer;
+    z-index: 1000;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    transition: transform 0.3s;
+}
+#music-btn:hover { transform: scale(1.1); }
+
+/* =============================================
+   AOS CUSTOM
+   ============================================= */
+[data-aos] { pointer-events: none; }
+[data-aos].aos-animate { pointer-events: auto; }
+
+/* =============================================
+   KEYFRAMES
+   ============================================= */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+/* =============================================
+   MOBILE RESPONSIVE (1 SLIDE PER LAYAR HP)
+   ============================================= */
 @media (max-width: 768px) {
-    h1 { font-size: 2.5rem; }
-    
-    /* Agar mempelai tersusun rapi ke bawah */
+    html {
+        scroll-snap-type: y mandatory;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
+
+    #main-content {
+        padding-top: 0;
+    }
+
+    h1.cover-names { font-size: 2.3rem; }
+    .cover-content { padding: 20px 16px; }
+
+    /* Setiap slide memenuhi 1 layar penuh HP */
+    .mobile-slide {
+        min-height: 100vh;
+        min-height: 100dvh;
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+        padding: 24px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        overflow: hidden;
+        border-left: none;
+        border-right: none;
+        border-bottom: 1px solid rgba(197,160,89,0.18);
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(8px);
+    }
+
+    .slide-inner {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    .scroll-hint-mobile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        margin-top: 28px;
+        color: var(--gold-dark);
+        font-size: 0.78rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        opacity: 0.75;
+        animation: bounceDown 1.8s infinite;
+    }
+
+    /* Wrapper couple & gallery tidak menjadi kotak ganda */
+    .couple-section,
+    .gallery-section {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+    .couple-section::before,
+    .gallery-section::before,
+    .couple-section > .section-title,
+    .gallery-section > .section-title,
+    .gallery-section > .section-sub {
+        display: none;
+    }
+
+    /* Mempelai Pria & Wanita masing-masing 1 slide penuh */
     .couple-grid {
-        flex-direction: column; /* Ubah arah jadi kolom (ke bawah) */
-        gap: 10px;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 0;
     }
     .couple-card {
-        width: 100%; /* Lebar penuh */
+        max-width: 100%;
+        border: none;
+        box-shadow: none;
+    }
+    .couple-card:hover { transform: none; }
+    .couple-role-mobile {
+        display: inline-block;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--gold-dark);
+        border: 1px solid var(--gold-light);
+        padding: 5px 16px;
+        border-radius: 50px;
         margin-bottom: 20px;
+        background: white;
+        font-weight: 700;
     }
-    .dan-symbol {
-        margin: -10px 0 20px 0; /* Rapikan jarak simbol & */
+    .dan-symbol { display: none; }
+    .img-frame { width: 175px; height: 175px; margin-bottom: 20px; }
+
+    /* Compact detail acara agar muat 1 layar HP */
+    .section-title { font-size: 1.55rem; }
+    .section-title::after { margin: 6px auto 14px; }
+    .section-sub { margin-bottom: 16px; font-size: 0.85rem; }
+
+    .event-grid { flex-direction: column; gap: 12px; margin-top: 12px; }
+    .event-card { max-width: 100%; padding: 18px 16px; }
+    .event-icon { font-size: 1.5rem; margin-bottom: 6px; }
+    .event-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+
+    /* Save the date + countdown muat 1 layar */
+    .save-date-box { padding: 18px 20px; margin: 16px auto; }
+    .date-header { margin: -18px -20px 14px -20px; }
+    .date-number { font-size: 3.6rem; }
+    #countdown { gap: 8px; margin: 14px 0 0; }
+    .box { min-width: 58px; padding: 8px 10px; }
+    .box span { font-size: 1.3rem; }
+
+    /* Lokasi & Google Maps iframe muat 1 layar */
+    .location-box { padding: 14px; }
+    .location-box p { font-size: 0.88rem; margin-bottom: 10px; }
+    .map-embed-wrap iframe { height: 240px; }
+
+    /* Galeri: 2 foto per layar penuh */
+    .gallery-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 0;
     }
-    .img-frame { width: 160px; height: 160px; }
+    .gallery-pair {
+        display: flex;
+        gap: 12px;
+        border-top: 1px solid rgba(197,160,89,0.2);
+    }
+    .gallery-pair-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 440px;
+        margin-bottom: 2px;
+    }
+    .gallery-pair-header .section-title {
+        font-size: 1.35rem;
+        margin-bottom: 0;
+    }
+    .gallery-pair-header .section-title::after { display: none; }
+    .gallery-page-badge {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--gold-dark);
+        background: white;
+        border: 1px solid var(--gold-light);
+        padding: 4px 12px;
+        border-radius: 50px;
+    }
+    .gallery-pair .gallery-item {
+        width: 100%;
+        max-width: 440px;
+        height: 36vh;
+        height: 36dvh;
+        aspect-ratio: auto;
+        border-radius: 12px;
+    }
+
+    /* Ucapan & RSVP muat 1 layar */
+    .ucapan-list { max-height: 55dvh; }
+    .rsvp-form-box { margin-top: 10px; }
+    .form-group { margin-bottom: 10px; }
+    .form-input { padding: 10px 12px; }
+
+    .footer {
+        scroll-snap-align: end;
+        margin-top: 0;
+    }
+    .social-links { flex-direction: column; align-items: center; gap: 10px; }
 }

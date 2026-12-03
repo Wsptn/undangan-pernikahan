@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Undangan Septian & Uun</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C5A059;--gold-dk:#9A7B3F;--bg:#F4F6FA;
+  --sidebar:#1a1209;--sidebar-active:rgba(197,160,89,0.15);
+  --card:#fff;--border:#E5E7EB;--text:#1F2937;--muted:#6B7280;
+  --green:#10B981;--red:#EF4444;--blue:#3B82F6;--yellow:#F59E0B;
+  --radius:12px;--shadow:0 2px 12px rgba(0,0,0,0.07);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* LOGIN */
+#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#1a1209,#3d2b0e);}
+.login-box{background:white;border-radius:20px;padding:48px 40px;width:380px;max-width:95%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.login-logo{font-size:2.5rem;margin-bottom:8px}
+.login-title{font-size:1.4rem;font-weight:700;margin-bottom:4px}
+.login-sub{font-size:0.85rem;color:var(--muted);margin-bottom:30px}
+.login-input{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:0.95rem;margin-bottom:14px;outline:none;transition:border .2s;font-family:'Inter',sans-serif;}
+.login-input:focus{border-color:var(--gold);}
+.login-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:white;border:none;border-radius:10px;font-size:1rem;font-weight:600;cursor:pointer;transition:.2s;}
+.login-btn:hover{opacity:.9;transform:translateY(-1px);}
+.login-err{color:var(--red);font-size:.85rem;margin-top:10px;display:none;}
+
+/* LAYOUT */
+#app{display:none;min-height:100vh;flex-direction:row;}
+#app.show{display:flex;}
+.sidebar{width:240px;min-height:100vh;background:var(--sidebar);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sidebar-brand{font-size:.75rem;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase;}
+.sidebar-name{font-size:1.1rem;font-weight:600;color:var(--gold);margin-top:4px;font-style:italic;}
+.sidebar-sub{font-size:.75rem;color:rgba(255,255,255,.3);margin-top:2px;}
+.sidebar-nav{padding:16px 12px;flex:1;}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;cursor:pointer;margin-bottom:4px;color:rgba(255,255,255,.6);font-size:.9rem;transition:.2s;}
+.nav-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9);}
+.nav-item.active{background:var(--sidebar-active);color:var(--gold);font-weight:600;}
+.nav-item i{width:18px;text-align:center;font-size:.95rem;}
+.sidebar-footer{padding:16px 12px;border-top:1px solid rgba(255,255,255,.08);}
+.logout-btn{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;cursor:pointer;color:rgba(255,255,255,.4);font-size:.85rem;transition:.2s;width:100%;background:none;border:none;}
+.logout-btn:hover{color:var(--red);background:rgba(239,68,68,.08);}
+
+.main{flex:1;padding:28px;overflow-y:auto;min-width:0;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* HEADER */
+.page-header{margin-bottom:24px;}
+.page-title{font-size:1.5rem;font-weight:700;}
+.page-desc{color:var(--muted);font-size:.9rem;margin-top:4px;}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.card-title{font-size:.9rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px;}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.stat-label{font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:6px;}
+.stat-num{font-size:2rem;font-weight:700;}
+.stat-num.gold{color:var(--gold-dk);}
+.stat-num.green{color:var(--green);}
+.stat-num.red{color:var(--red);}
+.stat-num.blue{color:var(--blue);}
+.progress-bar{height:5px;background:#E5E7EB;border-radius:3px;overflow:hidden;margin-top:8px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-dk));border-radius:3px;transition:width .5s;}
+
+/* FORMS */
+.form-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.form-row input,.form-row select,.form-ctrl{flex:1;min-width:150px;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:.88rem;outline:none;transition:border .2s;font-family:'Inter',sans-serif;background:white;}
+.form-row input:focus,.form-row select:focus,.form-ctrl:focus{border-color:var(--gold);}
+.btn{padding:10px 18px;border:none;border-radius:9px;cursor:pointer;font-size:.88rem;font-weight:600;font-family:'Inter',sans-serif;transition:.2s;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:white;}
+.btn-danger{background:var(--red);color:white;}
+.btn-success{background:var(--green);color:white;}
+.btn-wa{background:#25D366;color:white;}
+.btn-muted{background:#F3F4F6;color:var(--muted);border:1px solid var(--border);}
+.btn-sm{padding:6px 12px;font-size:.78rem;}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+thead th{background:#F9FAFB;padding:10px 14px;text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--border);font-size:.77rem;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:#FAFAFA;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:50px;font-size:.73rem;font-weight:600;}
+.badge-hadir{background:#D1FAE5;color:#065F46;}
+.badge-tidak{background:#FEE2E2;color:#991B1B;}
+.badge-pending{background:#FEF3C7;color:#92400E;}
+.badge-sent{background:#DBEAFE;color:#1E40AF;}
+.badge-gold{background:rgba(197,160,89,.15);color:var(--gold-dk);}
+
+/* LINK BOX */
+.link-box{background:#F9FAFB;border:1px solid var(--border);border-radius:7px;padding:7px 11px;font-size:.78rem;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:monospace;max-width:280px;}
+
+/* UCAPAN */
+.ucapan-card{background:white;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:15px;margin-bottom:11px;}
+.ucapan-meta{display:flex;align-items:center;gap:10px;margin-bottom:7px;flex-wrap:wrap;}
+.ucapan-nama{font-weight:600;font-size:.9rem;}
+.ucapan-time{font-size:.73rem;color:var(--muted);}
+.ucapan-teks{font-size:.88rem;color:#555;font-style:italic;line-height:1.6;}
+
+/* SETTINGS */
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);gap:12px;}
+.setting-row:last-child{border-bottom:none;}
+.setting-label{font-weight:500;font-size:.9rem;}
+.setting-desc{font-size:.78rem;color:var(--muted);margin-top:2px;}
+.danger-zone{border:1px solid #FECACA;border-radius:var(--radius);padding:20px;margin-top:16px;background:#FFF5F5;}
+.danger-zone-title{color:var(--red);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+
+/* TOAST */
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1F2937;color:white;padding:11px 24px;border-radius:50px;font-size:.86rem;z-index:9999;opacity:0;transition:all .3s;white-space:nowrap;pointer-events:none;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:45px 20px;color:var(--muted);}
+.empty-state i{font-size:2.2rem;margin-bottom:10px;opacity:.3;display:block;}
+.empty-state p{font-size:.88rem;}
+
+/* MOBILE */
+.mobile-menu-btn{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--sidebar);color:var(--gold);border:none;border-radius:8px;padding:10px 12px;cursor:pointer;font-size:1rem;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;}
+.overlay.show{display:block;}
+@media(max-width:768px){
+  .mobile-menu-btn{display:block;}
+  .sidebar{position:fixed;left:-240px;top:0;z-index:100;transition:left .3s;}
+  .sidebar.open{left:0;}
+  .main{padding:16px;padding-top:60px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .link-box{max-width:160px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">💍</div>
+    <div class="login-title">Admin Panel</div>
+    <div class="login-sub">Undangan Pernikahan · Septian & Uun</div>
+    <input type="password" id="pwd-input" class="login-input" placeholder="Password admin">
+    <button class="login-btn" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Masuk</button>
+    <div class="login-err" id="login-err">❌ Password salah. Coba lagi.</div>
+    <p style="font-size:.73rem;color:#bbb;margin-top:16px">Default password: <strong>admin123</strong></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">Admin Panel</div>
+      <div class="sidebar-name">Septian & Uun</div>
+      <div class="sidebar-sub">Selasa, 27 Juni 2028</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item active" onclick="showPage('dashboard')"><i class="fas fa-chart-pie"></i> Dashboard</div>
+      <div class="nav-item" onclick="showPage('tamu')"><i class="fas fa-users"></i> Daftar Tamu</div>
+      <div class="nav-item" onclick="showPage('absensi')"><i class="fas fa-clipboard-check"></i> Absensi</div>
+      <div class="nav-item" onclick="showPage('ucapan')"><i class="fas fa-comment-dots"></i> Ucapan & Doa</div>
+      <div class="nav-item" onclick="showPage('settings')"><i class="fas fa-cog"></i> Pengaturan</div>
+    </div>
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+    </div>
+  </nav>
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-desc">Ringkasan undangan pernikahan Septian & Uun</p>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="card">
+        <div class="card-title"><i class="fas fa-paper-plane" style="color:var(--blue)"></i> Link Terakhir Dikirim</div>
+        <div id="dashboard-recent"></div>
+      </div>
+    </div>
+
+    <!-- DAFTAR TAMU -->
+    <div class="page" id="page-tamu">
+      <div class="page-header">
+        <h1 class="page-title">Daftar Tamu</h1>
+        <p class="page-desc">Tambah tamu & kirim undangan personal via WhatsApp</p>
+      </div>
+
+      <!-- URL Config -->
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title"><i class="fas fa-link" style="color:var(--gold)"></i> URL Dasar Undangan</div>
+        <div class="form-row" style="margin-bottom:4px">
+          <input type="text" id="base-url-input" placeholder="https://undangan-septian-uun.vercel.app/?to=">
+          <button class="btn btn-primary" onclick="simpanBaseURL()"><i class="fas fa-save"></i> Simpan</button>
+        </div>
+        <p style="font-size:.76rem;color:var(--muted)">
+          <i class="fas fa-info-circle"></i> URL lengkap undangan diakhiri dengan <code>?to=</code>
+          &nbsp;Contoh: <code>https://undangan-septian-uun.vercel.app/?to=</code>
+        </p>
+      </div>
+
+      <!-- Form tambah tamu -->
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title"><i class="fas fa-user-plus" style="color:var(--green)"></i> Tambah Tamu</div>
+        <div class="form-row">
+          <input type="text" id="in-nama" placeholder="Nama tamu *" style="flex:2">
+          <input type="text" id="in-hp" placeholder="No. HP / WA (opsional, contoh: 081234567890)">
+          <select id="in-kat">
+            <option value="Keluarga">Keluarga</option>
+            <option value="Teman">Teman</option>
+            <option value="Rekan Kerja">Rekan Kerja</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-row" style="margin-bottom:0">
+          <button class="btn btn-primary" onclick="tambahTamu()"><i class="fas fa-plus"></i> Tambah Satu</button>
+          <input type="text" id="in-bulk" placeholder="Import banyak sekaligus, pisah koma: Budi, Siti, Ahmad" style="flex:3">
+          <button class="btn btn-muted" onclick="importBulk()"><i class="fas fa-file-import"></i> Import</button>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+        <input class="form-ctrl" type="text" id="search-tamu" placeholder="🔍 Cari nama..." oninput="renderTamu()" style="flex:1;min-width:180px">
+        <select class="form-ctrl" id="filter-kat" onchange="renderTamu()" style="max-width:160px">
+          <option value="">Semua Kategori</option>
+          <option value="Keluarga">Keluarga</option>
+          <option value="Teman">Teman</option>
+          <option value="Rekan Kerja">Rekan Kerja</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+        <button class="btn btn-muted btn-sm" onclick="exportCSV()"><i class="fas fa-download"></i> Export CSV</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Nama Tamu</th><th>No. HP/WA</th><th>Kategori</th>
+              <th>Link Undangan</th><th>Status</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tamu-tbody">
+            <tr><td colspan="7"><div class="empty-state"><i class="fas fa-users"></i><p>Belum ada tamu.</p></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ABSENSI -->
+    <div class="page" id="page-absensi">
+      <div class="page-header">
+        <h1 class="page-title">Absensi & Kehadiran</h1>
+        <p class="page-desc">Riwayat konfirmasi kehadiran tamu</p>
+      </div>
+      <div class="stats-grid" id="absensi-stats" style="margin-bottom:14px"></div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title"><i class="fas fa-plus-circle" style="color:var(--green)"></i> Tambah Konfirmasi Manual</div>
+        <div class="form-row" style="margin-bottom:0">
+          <input type="text" id="ab-nama" placeholder="Nama tamu">
+          <select id="ab-status">
+            <option value="Hadir">✅ Hadir</option>
+            <option value="Tidak Hadir">❌ Tidak Hadir</option>
+          </select>
+          <input type="number" id="ab-jumlah" placeholder="Jumlah" min="1" value="1" style="max-width:110px">
+          <button class="btn btn-success" onclick="tambahAbsensi()"><i class="fas fa-check"></i> Simpan</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+        <input class="form-ctrl" type="text" id="search-absensi" placeholder="🔍 Cari nama..." oninput="renderAbsensi()" style="flex:1;min-width:180px">
+        <select class="form-ctrl" id="filter-hadir" onchange="renderAbsensi()" style="max-width:180px">
+          <option value="">Semua Status</option>
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Nama</th><th>Status</th><th>Jumlah</th><th>Waktu</th><th>Sumber</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="absensi-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UCAPAN -->
+    <div class="page" id="page-ucapan">
+      <div class="page-header">
+        <h1 class="page-title">Ucapan & Doa</h1>
+        <p class="page-desc">Ucapan yang masuk dari tamu undangan</p>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+        <input class="form-ctrl" type="text" id="search-ucapan" placeholder="🔍 Cari ucapan..." oninput="renderUcapan()" style="flex:1">
+        <button class="btn btn-danger btn-sm" onclick="resetUcapan()"><i class="fas fa-trash"></i> Hapus Semua</button>
+      </div>
+      <div id="ucapan-container"></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="page-header">
+        <h1 class="page-title">Pengaturan</h1>
+        <p class="page-desc">Konfigurasi admin panel</p>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title"><i class="fas fa-lock"></i> Ganti Password</div>
+        <div class="form-row" style="margin-bottom:0">
+          <input type="password" id="old-pwd" placeholder="Password lama">
+          <input type="password" id="new-pwd" placeholder="Password baru">
+          <input type="password" id="confirm-pwd" placeholder="Konfirmasi">
+          <button class="btn btn-primary" onclick="gantiPassword()"><i class="fas fa-key"></i> Ganti</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title"><i class="fas fa-database"></i> Backup Data</div>
+        <div class="setting-row">
+          <div><div class="setting-label">Export semua data</div><div class="setting-desc">Simpan backup dalam format JSON</div></div>
+          <button class="btn btn-muted btn-sm" onclick="exportJSON()"><i class="fas fa-download"></i> Export JSON</button>
+        </div>
+        <div class="setting-row">
+          <div><div class="setting-label">Import data</div><div class="setting-desc">Pulihkan dari file JSON backup</div></div>
+          <label class="btn btn-muted btn-sm" style="cursor:pointer"><i class="fas fa-upload"></i> Import JSON<input type="file" accept=".json" onchange="importJSON(event)" style="display:none"></label>
+        </div>
+      </div>
+      <div class="danger-zone">
+        <div class="danger-zone-title"><i class="fas fa-exclamation-triangle"></i> Danger Zone</div>
+        <div class="setting-row">
+          <div><div class="setting-label">Reset data absensi</div><div class="setting-desc">Hapus semua riwayat absensi (tamu tetap ada)</div></div>
+          <button class="btn btn-danger btn-sm" onclick="resetAbsensi()"><i class="fas fa-trash"></i> Reset Absensi</button>
+        </div>
+        <div class="setting-row">
+          <div><div class="setting-label">Reset SEMUA data</div><div class="setting-desc">Hapus tamu, absensi, dan ucapan</div></div>
+          <button class="btn btn-danger btn-sm" onclick="resetSemua()"><i class="fas fa-skull-crossbones"></i> Reset Total</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+<div id="toast"></div>
+
+<script>
+// ==========================================
+// KEYS & CONFIG
+// ==========================================
+const KEY_PWD    = 'admin_pwd';
+const KEY_TAMU   = 'admin_tamu';
+const KEY_ABSENSI= 'admin_absensi';
+const KEY_UCAPAN = 'undangan_ucapan_babun_sept';
+const KEY_URL    = 'admin_base_url';
+
+// ==========================================
+// UTILS
+// ==========================================
+function getData(k, def=[]) { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } }
+function setData(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+function toast(msg, dur=3200) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), dur);
+}
+
+function esc(s) {
+    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function fmt(iso) {
+    if (!iso) return '-';
+    return new Date(iso).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+// Format nomor HP ke internasional (62xxx)
+function formatHP(hp) {
+    if (!hp) return '';
+    hp = hp.replace(/\D/g,'');
+    if (hp.startsWith('0')) hp = '62' + hp.slice(1);
+    if (!hp.startsWith('62')) hp = '62' + hp;
+    return hp;
+}
+
+// ==========================================
+// AUTH
+// ==========================================
+function getPassword() { return localStorage.getItem(KEY_PWD) || 'admin123'; }
+
+function doLogin() {
+    if (document.getElementById('pwd-input').value === getPassword()) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app').classList.add('show');
+        initApp();
+    } else {
+        document.getElementById('login-err').style.display = 'block';
+        document.getElementById('pwd-input').value = '';
+    }
+}
+document.getElementById('pwd-input').addEventListener('keypress', e => { if(e.key==='Enter') doLogin(); });
+
+function doLogout() {
+    document.getElementById('app').classList.remove('show');
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('pwd-input').value = '';
+    document.getElementById('login-err').style.display = 'none';
+}
+
+function gantiPassword() {
+    const o = document.getElementById('old-pwd').value;
+    const n = document.getElementById('new-pwd').value;
+    const c = document.getElementById('confirm-pwd').value;
+    if (o !== getPassword()) { toast('❌ Password lama salah!'); return; }
+    if (!n) { toast('❌ Password baru tidak boleh kosong!'); return; }
+    if (n !== c) { toast('❌ Konfirmasi tidak cocok!'); return; }
+    localStorage.setItem(KEY_PWD, n);
+    ['old-pwd','new-pwd','confirm-pwd'].forEach(id => document.getElementById(id).value = '');
+    toast('✅ Password berhasil diganti!');
+}
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const idx = {dashboard:0,tamu:1,absensi:2,ucapan:3,settings:4}[id];
+    document.querySelectorAll('.nav-item')[idx]?.classList.add('active');
+    closeSidebar();
+    if (id==='dashboard') renderDashboard();
+    if (id==='tamu')      { renderTamu(); loadBaseURL(); }
+    if (id==='absensi')   renderAbsensi();
+    if (id==='ucapan')    renderUcapan();
+}
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+}
+
+function initApp() { renderDashboard(); }
+
+// ==========================================
+// DASHBOARD
+// ==========================================
+function renderDashboard() {
+    const tamu    = getData(KEY_TAMU);
+    const absensi = getData(KEY_ABSENSI);
+    const ucapan  = getData(KEY_UCAPAN);
+    const total   = tamu.length;
+    const sent    = tamu.filter(t=>t.sent).length;
+    const hadir   = absensi.filter(a=>a.status==='Hadir').length;
+    const tidak   = absensi.filter(a=>a.status==='Tidak Hadir').length;
+    const pct     = n => total ? Math.round(n/total*100) : 0;
+
+    document.getElementById('stats-grid').innerHTML = `
+        <div class="stat-card"><div class="stat-label">Total Tamu</div><div class="stat-num gold">${total}</div><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div>
+        <div class="stat-card"><div class="stat-label">Link Terkirim</div><div class="stat-num blue">${sent}</div><div class="progress-bar"><div class="progress-fill" style="width:${pct(sent)}%"></div></div></div>
+        <div class="stat-card"><div class="stat-label">Konfirmasi Hadir</div><div class="stat-num green">${hadir}</div><div class="progress-bar"><div class="progress-fill" style="background:var(--green);width:${pct(hadir)}%"></div></div></div>
+        <div class="stat-card"><div class="stat-label">Tidak Hadir</div><div class="stat-num red">${tidak}</div><div class="progress-bar"><div class="progress-fill" style="background:var(--red);width:${pct(tidak)}%"></div></div></div>
+        <div class="stat-card"><div class="stat-label">Ucapan Masuk</div><div class="stat-num gold">${ucapan.length}</div></div>
+        <div class="stat-card"><div class="stat-label">Belum Konfirmasi</div><div class="stat-num" style="color:var(--yellow)">${total-hadir-tidak}</div></div>
+    `;
+
+    const recent = [...tamu].filter(t=>t.sent).sort((a,b)=>new Date(b.sentAt)-new Date(a.sentAt)).slice(0,6);
+    document.getElementById('dashboard-recent').innerHTML = recent.length
+        ? recent.map(t=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border)">
+            <div><div style="font-weight:600;font-size:.88rem">${esc(t.nama)}</div><div style="font-size:.73rem;color:var(--muted)">${fmt(t.sentAt)}</div></div>
+            <span class="badge badge-sent">Terkirim</span></div>`).join('')
+        : '<p style="color:var(--muted);font-size:.88rem">Belum ada link yang dikirim.</p>';
+}
+
+// ==========================================
+// BASE URL
+// ==========================================
+function loadBaseURL() {
+    const saved = localStorage.getItem(KEY_URL);
+    const autoUrl = window.location.protocol.startsWith('http') ? window.location.origin + '/?to=' : '';
+    document.getElementById('base-url-input').value = saved || autoUrl;
+}
+function simpanBaseURL() {
+    localStorage.setItem(KEY_URL, document.getElementById('base-url-input').value.trim());
+    toast('✅ URL disimpan!');
+    renderTamu();
+}
+function getBaseURL() {
+    const saved = localStorage.getItem(KEY_URL);
+    if (saved) return saved;
+    if (window.location.protocol.startsWith('http')) return window.location.origin + '/?to=';
+    return 'index.html?to=';
+}
+function buildLink(nama) { return getBaseURL() + encodeURIComponent(nama); }
+
+// ==========================================
+// DAFTAR TAMU
+// ==========================================
+function tambahTamu() {
+    const nama = document.getElementById('in-nama').value.trim();
+    const hp   = document.getElementById('in-hp').value.trim();
+    const kat  = document.getElementById('in-kat').value;
+    if (!nama) { toast('⚠️ Nama tamu wajib diisi!'); document.getElementById('in-nama').focus(); return; }
+    const tamu = getData(KEY_TAMU);
+    tamu.push({ id: Date.now(), nama, hp, kategori: kat, sent: false, sentAt: null });
+    setData(KEY_TAMU, tamu);
+    document.getElementById('in-nama').value = '';
+    document.getElementById('in-hp').value   = '';
+    renderTamu(); renderDashboard();
+    toast(`✅ "${nama}" ditambahkan!`);
+}
+
+function importBulk() {
+    const raw = document.getElementById('in-bulk').value.trim();
+    if (!raw) { toast('⚠️ Isi nama yang dipisah koma!'); return; }
+    const names = raw.split(',').map(n=>n.trim()).filter(Boolean);
+    const kat   = document.getElementById('in-kat').value;
+    const tamu  = getData(KEY_TAMU);
+    names.forEach(nama => tamu.push({ id: Date.now()+Math.random(), nama, hp:'', kategori: kat, sent:false, sentAt:null }));
+    setData(KEY_TAMU, tamu);
+    document.getElementById('in-bulk').value = '';
+    renderTamu(); renderDashboard();
+    toast(`✅ ${names.length} tamu diimport!`);
+}
+
+function hapusTamu(id) {
+    if (!confirm('Hapus tamu ini dari daftar?')) return;
+    setData(KEY_TAMU, getData(KEY_TAMU).filter(t=>t.id!==id));
+    renderTamu(); renderDashboard();
+    toast('🗑️ Tamu dihapus.');
+}
+
+// =============================================
+// SHARE WA — FIX: buka WA DULU, lalu tandai sent
+// =============================================
+function shareWA(id) {
+    const tamu  = getData(KEY_TAMU);
+    const tamu1 = tamu.find(t => t.id === id);
+    if (!tamu1) return;
+
+    const link = buildLink(tamu1.nama);
+    const msg  = `Assalamu'alaikum Warahmatullahi Wabarakatuh\n\nKepada Yth.\nBapak/Ibu/Saudara/i ${tamu1.nama}\n\nDengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:\n\nSeptian & Uun\n Selasa, 27 Juni 2028\n 08.00 WIB - Selesai\n\nBerikut link undangan digital kami:\n${link}\n\n\nMerupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh\n\n\nHormat kami,\nSeptian & Uun`;
+
+    // Tentukan URL WA
+    let waURL;
+    if (tamu1.hp && tamu1.hp.trim() !== '') {
+        // Kirim langsung ke nomor HP tamu
+        const nomor = formatHP(tamu1.hp);
+        waURL = `https://wa.me/${nomor}?text=${encodeURIComponent(msg)}`;
+    } else {
+        // Buka WA tanpa nomor tujuan (pilih sendiri)
+        waURL = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    // === BUKA WA DULU sebelum re-render apapun ===
+    const win = window.open(waURL, '_blank');
+
+    // Jika popup diblokir browser, beri tahu user
+    if (!win || win.closed || typeof win.closed === 'undefined') {
+        toast('⚠️ Popup diblokir! Izinkan popup di browser Anda, lalu coba lagi.');
+        return;
+    }
+
+    // Tandai sudah dikirim SETELAH WA terbuka
+    const updated = tamu.map(t => t.id === id ? {...t, sent: true, sentAt: new Date().toISOString()} : t);
+    setData(KEY_TAMU, updated);
+    renderTamu();
+    renderDashboard();
+    toast(`📤 Undangan untuk "${tamu1.nama}" dibuka di WhatsApp!`);
+}
+
+function copyLink(nama) {
+    const link = buildLink(nama);
+    navigator.clipboard.writeText(link)
+        .then(() => toast('📋 Link disalin! ' + link))
+        .catch(() => { prompt('Copy link ini:', link); });
+}
+
+function markSent(id) {
+    const tamu = getData(KEY_TAMU).map(t => t.id===id ? {...t, sent:true, sentAt:new Date().toISOString()} : t);
+    setData(KEY_TAMU, tamu);
+    renderTamu(); renderDashboard();
+    toast('✅ Ditandai terkirim!');
+}
+
+function renderTamu() {
+    const search = document.getElementById('search-tamu').value.toLowerCase();
+    const kat    = document.getElementById('filter-kat').value;
+    let data     = getData(KEY_TAMU);
+    if (search) data = data.filter(t => t.nama.toLowerCase().includes(search));
+    if (kat)    data = data.filter(t => t.kategori === kat);
+
+    const tbody = document.getElementById('tamu-tbody');
+    if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fas fa-users"></i><p>Belum ada tamu / tidak ditemukan.</p></div></td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = data.map((t, i) => {
+        const link = buildLink(t.nama);
+        return `<tr>
+            <td>${i+1}</td>
+            <td><strong>${esc(t.nama)}</strong></td>
+            <td style="font-size:.82rem;color:var(--muted)">${t.hp ? esc(t.hp) : '<span style="opacity:.4">-</span>'}</td>
+            <td><span class="badge badge-gold">${esc(t.kategori)}</span></td>
+            <td>
+                <div style="display:flex;align-items:center;gap:6px">
+                    <div class="link-box" title="${esc(link)}">${esc(link)}</div>
+                    <button class="btn btn-muted btn-sm" title="Salin link" onclick="copyLink(${JSON.stringify(t.nama)})"><i class="far fa-copy"></i></button>
+                </div>
+            </td>
+            <td>
+                ${t.sent
+                    ? `<span class="badge badge-sent"><i class="fas fa-check"></i> Terkirim</span><br><span style="font-size:.7rem;color:var(--muted)">${fmt(t.sentAt)}</span>`
+                    : `<span class="badge badge-pending">Belum Dikirim</span>`}
+            </td>
+            <td>
+                <div style="display:flex;gap:5px;flex-wrap:wrap">
+                    <button class="btn btn-wa btn-sm" onclick="shareWA(${t.id})"><i class="fab fa-whatsapp"></i> Kirim WA</button>
+                    ${!t.sent ? `<button class="btn btn-muted btn-sm" onclick="markSent(${t.id})" title="Tandai terkirim"><i class="fas fa-check"></i></button>` : ''}
+                    <button class="btn btn-danger btn-sm" onclick="hapusTamu(${t.id})" title="Hapus"><i class="fas fa-trash"></i></button>
+                </div>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+// ==========================================
+// ABSENSI
+// ==========================================
+function tambahAbsensi() {
+    const nama   = document.getElementById('ab-nama').value.trim();
+    const status = document.getElementById('ab-status').value;
+    const jumlah = parseInt(document.getElementById('ab-jumlah').value) || 1;
+    if (!nama) { toast('⚠️ Masukkan nama!'); return; }
+    const ab = getData(KEY_ABSENSI);
+    ab.push({ id: Date.now(), nama, status, jumlah, waktu: new Date().toISOString(), source: 'Manual' });
+    setData(KEY_ABSENSI, ab);
+    document.getElementById('ab-nama').value   = '';
+    document.getElementById('ab-jumlah').value = '1';
+    renderAbsensi(); renderDashboard();
+    toast(`✅ Absensi "${nama}" disimpan!`);
+}
+
+function hapusAbsensi(id) {
+    if (!confirm('Hapus data ini?')) return;
+    setData(KEY_ABSENSI, getData(KEY_ABSENSI).filter(a=>a.id!==id));
+    renderAbsensi(); renderDashboard();
+    toast('🗑️ Data dihapus.');
+}
+
+function renderAbsensi() {
+    const search = document.getElementById('search-absensi').value.toLowerCase();
+    const filter = document.getElementById('filter-hadir').value;
+    const all    = getData(KEY_ABSENSI);
+    let data     = [...all];
+    if (search) data = data.filter(a => a.nama.toLowerCase().includes(search));
+    if (filter) data = data.filter(a => a.status === filter);
+
+    const hadir  = all.filter(a=>a.status==='Hadir');
+    const tidak  = all.filter(a=>a.status==='Tidak Hadir');
+    const totOrg = hadir.reduce((s,a)=>s+(a.jumlah||1),0);
+
+    document.getElementById('absensi-stats').innerHTML = `
+        <div class="stat-card"><div class="stat-label">Total Konfirmasi</div><div class="stat-num gold">${all.length}</div></div>
+        <div class="stat-card"><div class="stat-label">Hadir</div><div class="stat-num green">${hadir.length}</div></div>
+        <div class="stat-card"><div class="stat-label">Tidak Hadir</div><div class="stat-num red">${tidak.length}</div></div>
+        <div class="stat-card"><div class="stat-label">Est. Tamu Datang</div><div class="stat-num blue">${totOrg} org</div></div>
+    `;
+
+    const tbody = document.getElementById('absensi-tbody');
+    if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fas fa-clipboard-check"></i><p>Belum ada data absensi.</p></div></td></tr>`;
+        return;
+    }
+    tbody.innerHTML = data.map((a,i) => `<tr>
+        <td>${i+1}</td>
+        <td><strong>${esc(a.nama)}</strong></td>
+        <td><span class="badge ${a.status==='Hadir'?'badge-hadir':'badge-tidak'}">${esc(a.status)}</span></td>
+        <td>${a.jumlah||1} orang</td>
+        <td style="font-size:.78rem;color:var(--muted)">${fmt(a.waktu)}</td>
+        <td style="font-size:.78rem"><span class="badge badge-${a.source==='Manual'?'pending':'sent'}">${esc(a.source||'Manual')}</span></td>
+        <td><button class="btn btn-danger btn-sm" onclick="hapusAbsensi(${a.id})"><i class="fas fa-trash"></i></button></td>
+    </tr>`).join('');
+}
+
+// ==========================================
+// UCAPAN
+// ==========================================
+function renderUcapan() {
+    const search = document.getElementById('search-ucapan').value.toLowerCase();
+    let data     = getData(KEY_UCAPAN);
+    if (search) data = data.filter(u => (u.nama||'').toLowerCase().includes(search) || (u.pesan||'').toLowerCase().includes(search));
+
+    const container = document.getElementById('ucapan-container');
+    if (!data.length) {
+        container.innerHTML = `<div class="empty-state"><i class="fas fa-comment-slash"></i><p>Belum ada ucapan masuk.</p><p style="margin-top:4px;font-size:.8rem">Ucapan muncul saat tamu mengisi form di halaman undangan.</p></div>`;
+        return;
+    }
+    container.innerHTML = [...data].reverse().map(u => `
+        <div class="ucapan-card">
+            <div class="ucapan-meta">
+                <span class="ucapan-nama">👤 ${esc(u.nama)}</span>
+                <span class="badge ${u.hadir==='Hadir'?'badge-hadir':'badge-tidak'}">${esc(u.hadir||'-')}</span>
+                <span class="ucapan-time">${fmt(u.waktu)}</span>
+            </div>
+            <div class="ucapan-teks">"${esc(u.pesan||'-')}"</div>
+        </div>
+    `).join('');
+}
+
+function resetUcapan() {
+    if (!confirm('Hapus semua ucapan?')) return;
+    localStorage.removeItem(KEY_UCAPAN);
+    renderUcapan(); renderDashboard();
+    toast('🗑️ Semua ucapan dihapus.');
+}
+
+// ==========================================
+// RESET & EXPORT
+// ==========================================
+function resetAbsensi() {
+    if (!confirm('Reset semua data absensi?')) return;
+    localStorage.removeItem(KEY_ABSENSI);
+    renderAbsensi(); renderDashboard();
+    toast('🗑️ Absensi direset.');
+}
+function resetSemua() {
+    if (!confirm('⚠️ Reset TOTAL? Semua data terhapus permanen!')) return;
+    if (!confirm('Yakin? Tidak bisa dibatalkan.')) return;
+    [KEY_TAMU, KEY_ABSENSI, KEY_UCAPAN].forEach(k => localStorage.removeItem(k));
+    renderDashboard(); renderTamu(); renderAbsensi(); renderUcapan();
+    toast('🗑️ Semua data direset.');
+}
+function exportJSON() {
+    const blob = new Blob([JSON.stringify({
+        exportAt: new Date().toISOString(),
+        tamu:    getData(KEY_TAMU),
+        absensi: getData(KEY_ABSENSI),
+        ucapan:  getData(KEY_UCAPAN),
+    }, null, 2)], {type:'application/json'});
+    const a    = Object.assign(document.createElement('a'), {href:URL.createObjectURL(blob), download:`backup-${new Date().toISOString().split('T')[0]}.json`});
+    a.click();
+    toast('📥 Data diexport!');
+}
+function importJSON(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    new FileReader().onload = ev => {
+        try {
+            const d = JSON.parse(ev.target.result);
+            if (d.tamu)    setData(KEY_TAMU,    d.tamu);
+            if (d.absensi) setData(KEY_ABSENSI, d.absensi);
+            if (d.ucapan)  setData(KEY_UCAPAN,  d.ucapan);
+            renderDashboard(); renderTamu(); renderAbsensi(); renderUcapan();
+            toast('✅ Data diimport!');
+        } catch { toast('❌ File JSON tidak valid!'); }
+    };
+    (new FileReader()).readAsText(file);
+    // fix: FileReader one-liner
+    const fr = new FileReader();
+    fr.onload = ev => {
+        try {
+            const d = JSON.parse(ev.target.result);
+            if (d.tamu)    setData(KEY_TAMU,    d.tamu);
+            if (d.absensi) setData(KEY_ABSENSI, d.absensi);
+            if (d.ucapan)  setData(KEY_UCAPAN,  d.ucapan);
+            renderDashboard(); renderTamu(); renderAbsensi(); renderUcapan();
+            toast('✅ Data berhasil diimport!');
+        } catch { toast('❌ File JSON tidak valid!'); }
+    };
+    fr.readAsText(file);
+    e.target.value = '';
+}
+function exportCSV() {
+    const tamu = getData(KEY_TAMU);
+    if (!tamu.length) { toast('⚠️ Belum ada data tamu!'); return; }
+    const rows = [['No','Nama','No HP','Kategori','Link','Status','Waktu Kirim'],
+        ...tamu.map((t,i)=>[i+1,t.nama,t.hp||'-',t.kategori,buildLink(t.nama),t.sent?'Terkirim':'Belum',t.sentAt||'-'])];
+    const csv  = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const a    = Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:'daftar-tamu.csv'});
+    a.click();
+    toast('📥 CSV didownload!');
+}
+</script>
+</body>
+</html>
