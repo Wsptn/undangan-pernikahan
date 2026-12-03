@@ -470,7 +470,7 @@ body::before {
     overflow: hidden;
     border-radius: 10px;
     cursor: pointer;
-    aspect-ratio: 1;
+    aspect-ratio: 9 / 16;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 .gallery-item img {
@@ -859,7 +859,7 @@ textarea.form-input { resize: vertical; }
     .location-box p { font-size: 0.88rem; margin-bottom: 10px; }
     .map-embed-wrap iframe { height: 230px; }
 
-    /* Galeri: 2 foto per layar penuh langsung di atas bg.jpg */
+    /* Galeri: 2 foto 9:16 berdampingan kanan-kiri per layar di atas bg.jpg */
     .gallery-grid {
         display: flex;
         flex-direction: column;
@@ -867,18 +867,23 @@ textarea.form-input { resize: vertical; }
         margin-top: 0;
     }
     .gallery-pair {
-        display: flex;
-        gap: 12px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: center;
+        align-items: center;
+        justify-items: center;
+        gap: 14px 10px;
         background: transparent !important;
         border: none;
     }
     .gallery-pair-header {
+        grid-column: 1 / -1;
         display: flex;
         align-items: center;
         justify-content: space-between;
         width: 100%;
         max-width: 440px;
-        margin-bottom: 2px;
+        margin-bottom: 4px;
         background: rgba(255, 255, 255, 0.82);
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
@@ -901,11 +906,11 @@ textarea.form-input { resize: vertical; }
         border-radius: 50px;
     }
     .gallery-pair .gallery-item {
-        width: 100%;
-        max-width: 440px;
-        height: 36vh;
-        height: 36dvh;
-        aspect-ratio: auto;
+        width: min(100%, calc(65vh * 9 / 16));
+        width: min(100%, calc(65dvh * 9 / 16));
+        max-width: 220px;
+        aspect-ratio: 9 / 16;
+        height: auto;
         border-radius: 14px;
         border: 2px solid rgba(255, 255, 255, 0.85);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
