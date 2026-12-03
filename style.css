@@ -26,11 +26,20 @@ body {
     font-family: 'Lato', sans-serif;
     color: var(--text-color);
     background-color: var(--bg-color);
-    background-image: linear-gradient(rgba(255,255,255,0.88), rgba(255,255,255,0.88)), url('assets/img/bg.jpg');
-    background-attachment: fixed;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background tetap full-screen & tajam di semua HP (Android/iOS) maupun Desktop */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.28), rgba(255,255,255,0.38)), url('assets/img/bg.jpg');
     background-size: cover;
     background-position: center;
-    overflow-x: hidden;
+    z-index: -1;
+    pointer-events: none;
 }
 
 .title-font { font-family: 'Playfair Display', serif; font-style: italic; }
@@ -183,13 +192,13 @@ body {
 }
 
 .section {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(6px);
     margin: 25px auto;
     padding: 45px 30px;
     border-radius: 16px;
     box-shadow: var(--shadow);
-    border: 1px solid rgba(197,160,89,0.15);
+    border: 1px solid rgba(197,160,89,0.22);
     position: relative;
     overflow: hidden;
 }
@@ -718,10 +727,6 @@ textarea.form-input { resize: vertical; }
         scroll-snap-type: y mandatory;
     }
 
-    body {
-        background-attachment: scroll;
-    }
-
     #main-content {
         padding-top: 0;
     }
@@ -729,14 +734,14 @@ textarea.form-input { resize: vertical; }
     h1.cover-names { font-size: 2.3rem; }
     .cover-content { padding: 20px 16px; }
 
-    /* Setiap slide memenuhi 1 layar penuh HP */
+    /* Setiap slide memenuhi 1 layar penuh HP dengan bg.jpg tetap terlihat jelas */
     .mobile-slide {
         min-height: 100vh;
         min-height: 100dvh;
         width: 100%;
         margin: 0;
         border-radius: 0;
-        padding: 24px 18px;
+        padding: 20px 16px;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -744,17 +749,28 @@ textarea.form-input { resize: vertical; }
         scroll-snap-align: start;
         scroll-snap-stop: always;
         overflow: hidden;
-        border-left: none;
-        border-right: none;
-        border-bottom: 1px solid rgba(197,160,89,0.18);
-        background: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(8px);
+        border: none;
+        box-shadow: none;
+        background: transparent !important;
+        backdrop-filter: none !important;
     }
 
+    .mobile-slide::before {
+        display: none;
+    }
+
+    /* Kartu konten semi-transparan di tengah layar agar bg.jpg tetap terlihat di sekeliling & tembus halus */
     .slide-inner {
         width: 100%;
         max-width: 440px;
         margin: 0 auto;
+        background: rgba(255, 255, 255, 0.76);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border-radius: 18px;
+        padding: 26px 18px;
+        border: 1px solid rgba(197, 160, 89, 0.35);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     }
 
     .scroll-hint-mobile {
@@ -762,7 +778,7 @@ textarea.form-input { resize: vertical; }
         flex-direction: column;
         align-items: center;
         gap: 4px;
-        margin-top: 28px;
+        margin-top: 22px;
         color: var(--gold-dark);
         font-size: 0.78rem;
         letter-spacing: 1px;
@@ -800,6 +816,8 @@ textarea.form-input { resize: vertical; }
         max-width: 100%;
         border: none;
         box-shadow: none;
+        background: transparent !important;
+        padding: 20px 16px;
     }
     .couple-card:hover { transform: none; }
     .couple-role-mobile {
@@ -811,12 +829,12 @@ textarea.form-input { resize: vertical; }
         border: 1px solid var(--gold-light);
         padding: 5px 16px;
         border-radius: 50px;
-        margin-bottom: 20px;
-        background: white;
+        margin-bottom: 18px;
+        background: rgba(255, 255, 255, 0.85);
         font-weight: 700;
     }
     .dan-symbol { display: none; }
-    .img-frame { width: 175px; height: 175px; margin-bottom: 20px; }
+    .img-frame { width: 170px; height: 170px; margin-bottom: 18px; }
 
     /* Compact detail acara agar muat 1 layar HP */
     .section-title { font-size: 1.55rem; }
@@ -824,24 +842,24 @@ textarea.form-input { resize: vertical; }
     .section-sub { margin-bottom: 16px; font-size: 0.85rem; }
 
     .event-grid { flex-direction: column; gap: 12px; margin-top: 12px; }
-    .event-card { max-width: 100%; padding: 18px 16px; }
+    .event-card { max-width: 100%; padding: 16px 14px; background: rgba(255, 255, 255, 0.85); }
     .event-icon { font-size: 1.5rem; margin-bottom: 6px; }
     .event-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
 
     /* Save the date + countdown muat 1 layar */
-    .save-date-box { padding: 18px 20px; margin: 16px auto; }
+    .save-date-box { padding: 18px 20px; margin: 16px auto; background: rgba(255, 255, 255, 0.88); }
     .date-header { margin: -18px -20px 14px -20px; }
     .date-number { font-size: 3.6rem; }
     #countdown { gap: 8px; margin: 14px 0 0; }
-    .box { min-width: 58px; padding: 8px 10px; }
+    .box { min-width: 58px; padding: 8px 10px; background: rgba(255, 255, 255, 0.88); }
     .box span { font-size: 1.3rem; }
 
     /* Lokasi & Google Maps iframe muat 1 layar */
-    .location-box { padding: 14px; }
+    .location-box { padding: 14px; background: rgba(255, 255, 255, 0.85); }
     .location-box p { font-size: 0.88rem; margin-bottom: 10px; }
-    .map-embed-wrap iframe { height: 240px; }
+    .map-embed-wrap iframe { height: 230px; }
 
-    /* Galeri: 2 foto per layar penuh */
+    /* Galeri: 2 foto per layar penuh langsung di atas bg.jpg */
     .gallery-grid {
         display: flex;
         flex-direction: column;
@@ -851,7 +869,8 @@ textarea.form-input { resize: vertical; }
     .gallery-pair {
         display: flex;
         gap: 12px;
-        border-top: 1px solid rgba(197,160,89,0.2);
+        background: transparent !important;
+        border: none;
     }
     .gallery-pair-header {
         display: flex;
@@ -860,9 +879,15 @@ textarea.form-input { resize: vertical; }
         width: 100%;
         max-width: 440px;
         margin-bottom: 2px;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        padding: 8px 14px;
+        border-radius: 50px;
+        border: 1px solid rgba(197, 160, 89, 0.35);
     }
     .gallery-pair-header .section-title {
-        font-size: 1.35rem;
+        font-size: 1.25rem;
         margin-bottom: 0;
     }
     .gallery-pair-header .section-title::after { display: none; }
@@ -872,7 +897,7 @@ textarea.form-input { resize: vertical; }
         color: var(--gold-dark);
         background: white;
         border: 1px solid var(--gold-light);
-        padding: 4px 12px;
+        padding: 3px 11px;
         border-radius: 50px;
     }
     .gallery-pair .gallery-item {
@@ -881,7 +906,14 @@ textarea.form-input { resize: vertical; }
         height: 36vh;
         height: 36dvh;
         aspect-ratio: auto;
-        border-radius: 12px;
+        border-radius: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .gift-card,
+    .ucapan-item {
+        background: rgba(255, 255, 255, 0.85);
     }
 
     /* Ucapan & RSVP muat 1 layar */
